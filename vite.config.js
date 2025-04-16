@@ -1,18 +1,18 @@
-import { defineConfig } from 'vite'
-import { fileURLToPath, URL } from 'node:url'
+import { PrimeVueResolver } from '@primevue/auto-import-resolver'
+
+import { URL, fileURLToPath } from 'node:url'
 
 import vue from '@vitejs/plugin-vue'
-import vueDevTools from 'vite-plugin-vue-devtools'
-
 import AutoImport from 'unplugin-auto-import/vite'
 import Components from 'unplugin-vue-components/vite'
-import { PrimeVueResolver } from '@primevue/auto-import-resolver'
+import { defineConfig } from 'vite'
+import vueDevTools from 'vite-plugin-vue-devtools'
 
 // https://vite.dev/config/
 export default defineConfig({
   base: './',
   server: {
-    port: 4129,
+    port: 4657,
   },
   css: {
     /** @description CSS 相關配置選項，用於設定 CSS 預處理器的行為 */
