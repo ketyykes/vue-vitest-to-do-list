@@ -1,7 +1,17 @@
 <script setup>
-import { useTodoStore } from '../stores/todoStore'
+const props = defineProps({
+  filter: {
+    type: String,
+    required: true,
+  },
+  counts: {
+    type: Object,
+    required: true,
+  },
+})
 
-const todoStore = useTodoStore()
+const emit = defineEmits(['set-filter', 'clear-completed'])
+
 const filters = [
   { label: '全部', value: 'all' },
   { label: '待完成', value: 'active' },
@@ -9,7 +19,7 @@ const filters = [
 ]
 
 const clearCompleted = () => {
-  todoStore.clearCompleted()
+  emit('clear-completed')
 }
 </script>
 
@@ -21,28 +31,28 @@ const clearCompleted = () => {
       class="text-sm text-gray-600 mr-4 mb-2 sm:mb-0"
       data-testid="todo-count"
     >
-      {{ todoStore.counts.active }} 個待辦事項
+      {{ counts.active }} 個待辦事項
     </div>
 
     <div class="flex space-x-1 mb-2 sm:mb-0">
       <button
-        v-for="filter in filters"
-        :key="filter.value"
-        @click="todoStore.setFilter(filter.value)"
+        v-for="filterOption in filters"
+        :key="filterOption.value"
+        @click="emit('set-filter', filterOption.value)"
         class="px-3 py-1 rounded text-sm"
         :class="{
-          'bg-blue-500 text-white': todoStore.filter === filter.value,
+          'bg-blue-500 text-white': filter === filterOption.value,
           'bg-gray-200 text-gray-700 hover:bg-gray-300':
-            todoStore.filter !== filter.value,
+            filter !== filterOption.value,
         }"
-        :data-testid="`filter-${filter.value}`"
+        :data-testid="`filter-${filterOption.value}`"
       >
-        {{ filter.label }}
+        {{ filterOption.label }}
       </button>
     </div>
 
     <button
-      v-if="todoStore.counts.completed > 0"
+      v-if="counts.completed > 0"
       @click="clearCompleted"
       class="text-sm text-red-500 hover:text-red-700"
       data-testid="clear-completed"

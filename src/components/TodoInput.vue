@@ -1,13 +1,11 @@
 <script setup>
 import { ref } from 'vue'
 
-import { useTodoStore } from '../stores/todoStore'
-
-const todoStore = useTodoStore()
+const emit = defineEmits(['add-todo'])
 const newTodo = ref('')
 
 const addTodo = () => {
-  todoStore.addTodo(newTodo.value)
+  emit('add-todo', newTodo.value)
   newTodo.value = ''
 }
 </script>

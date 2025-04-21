@@ -1,15 +1,14 @@
 <script setup>
 import { ref } from 'vue'
 
-import { useTodoStore } from '../stores/todoStore'
-
-const todoStore = useTodoStore()
 const props = defineProps({
   todo: {
     type: Object,
     required: true,
   },
 })
+
+const emit = defineEmits(['toggle-todo', 'remove-todo', 'update-todo'])
 
 const isEditing = ref(false)
 const editText = ref(props.todo.title)
@@ -22,11 +21,11 @@ const vFocus = {
 }
 
 const toggleComplete = () => {
-  todoStore.toggleTodo(props.todo.id)
+  emit('toggle-todo', props.todo.id)
 }
 
 const removeTodo = () => {
-  todoStore.removeTodo(props.todo.id)
+  emit('remove-todo', props.todo.id)
 }
 
 const startEditing = () => {
@@ -36,7 +35,7 @@ const startEditing = () => {
 
 const saveEdit = () => {
   if (editText.value.trim()) {
-    todoStore.updateTodo(props.todo.id, { title: editText.value.trim() })
+    emit('update-todo', props.todo.id, { title: editText.value.trim() })
   }
   isEditing.value = false
 }
