@@ -14,6 +14,13 @@ const props = defineProps({
 const isEditing = ref(false)
 const editText = ref(props.todo.title)
 
+// 自訂指令：自動聚焦於輸入欄位
+const vFocus = {
+  mounted(el) {
+    el.focus()
+  },
+}
+
 const toggleComplete = () => {
   todoStore.toggleTodo(props.todo.id)
 }
@@ -97,16 +104,3 @@ const cancelEdit = () => {
     </div>
   </div>
 </template>
-
-<script>
-// 自訂指令：自動聚焦於輸入欄位
-export default {
-  directives: {
-    focus: {
-      mounted(el) {
-        el.focus()
-      },
-    },
-  },
-}
-</script>
