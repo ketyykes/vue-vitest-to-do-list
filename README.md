@@ -1,6 +1,13 @@
 # Vue 3 + Vite + PrimeVue 4 + TailwindCSS 專案模板
 
-這是一個基於 Vue 3 生態系統打造的現代化前端開發模板。整合了 Vite 建構工具帶來的快速開發體驗，PrimeVue 4 提供的豐富 UI 元件，以及 TailwindCSS 樣式設計系統。此模板已預先配置好開發所需的必要工具，讓您能夠專注在應用程式的開發上，無需花費時間在環境設定。
+這是一個展示 Todo List 測試的專案。基於 Vue 3 生態系統打造，整合了 Vite 建構工具、PrimeVue 4 UI 元件，以及 TailwindCSS 樣式設計系統。此專案主要用於展示不同的狀態管理方式以及單元測試的實作。
+
+## 專案分支說明
+
+此專案包含兩個不同的分支，展示不同的狀態管理方式：
+
+- **`vitest-to-do-list-without-store`** - 使用本地狀態管理的待辦事項應用
+- **`vitest-to-do-list-with-store`** - 使用 Pinia 狀態管理的待辦事項應用，並包含完整的元件測試
 
 ## Tech Stack
 
