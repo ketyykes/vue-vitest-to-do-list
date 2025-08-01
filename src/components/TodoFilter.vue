@@ -1,4 +1,6 @@
 <script setup>
+import MyButton from './MyButton.vue'
+
 const props = defineProps({
   filter: {
     type: String,
@@ -21,6 +23,13 @@ const filters = [
 const clearCompleted = () => {
   emit('clear-completed')
 }
+
+const getFilterVariant = (value) => {
+  if (value === 'all') return 'primary'
+  if (value === 'active') return 'success'
+  if (value === 'completed') return 'warning'
+  return 'secondary'
+}
 </script>
 
 <template>
@@ -35,29 +44,24 @@ const clearCompleted = () => {
     </div>
 
     <div class="flex space-x-1 mb-2 sm:mb-0">
-      <button
+      <MyButton
         v-for="filterOption in filters"
         :key="filterOption.value"
+        :label="filterOption.label"
+        :active="filter === filterOption.value"
+        :variant="getFilterVariant(filterOption.value)"
+        :testId="`filter-${filterOption.value}`"
         @click="emit('set-filter', filterOption.value)"
-        class="px-3 py-1 rounded text-sm"
-        :class="{
-          'bg-blue-500 text-white': filter === filterOption.value,
-          'bg-gray-200 text-gray-700 hover:bg-gray-300':
-            filter !== filterOption.value,
-        }"
-        :data-testid="`filter-${filterOption.value}`"
-      >
-        {{ filterOption.label }}
-      </button>
+      />
     </div>
 
-    <button
+    <MyButton
       v-if="counts.completed > 0"
+      label="清除已完成項目"
+      variant="danger"
+      customClass="text-sm"
+      testId="clear-completed"
       @click="clearCompleted"
-      class="text-sm text-red-500 hover:text-red-700"
-      data-testid="clear-completed"
-    >
-      清除已完成項目
-    </button>
+    />
   </div>
 </template>
