@@ -1,7 +1,7 @@
 <script setup>
 import MyButton from './MyButton.vue'
 
-const props = defineProps({
+defineProps({
   filter: {
     type: String,
     required: true,

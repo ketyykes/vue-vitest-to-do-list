@@ -1,7 +1,8 @@
-import js from '@eslint/js'
-import pluginVue from 'eslint-plugin-vue'
-import pluginVitest from '@vitest/eslint-plugin'
 import skipFormatting from '@vue/eslint-config-prettier/skip-formatting'
+
+import js from '@eslint/js'
+import pluginVitest from '@vitest/eslint-plugin'
+import pluginVue from 'eslint-plugin-vue'
 
 export default [
   {
@@ -23,6 +24,6 @@ export default [
   },
   skipFormatting,
   {
-    extends: ['./eslintrc-auto-import.json'],
+    extends: ['./auto-imports.d.ts'],
   },
 ]

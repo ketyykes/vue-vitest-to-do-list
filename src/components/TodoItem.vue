@@ -1,5 +1,5 @@
 <script setup>
-import { ref } from 'vue'
+import { useTodoEdit } from '@/composables/useTodoEdit'
 
 const props = defineProps({
   todo: {
@@ -10,8 +10,8 @@ const props = defineProps({
 
 const emit = defineEmits(['toggle-todo', 'remove-todo', 'update-todo'])
 
-const isEditing = ref(false)
-const editText = ref(props.todo.title)
+// 使用 useTodoEdit composable
+const { isEditing, editText, startEditing, saveEdit, cancelEdit } = useTodoEdit()
 
 // 自訂指令：自動聚焦於輸入欄位
 const vFocus = {
@@ -28,21 +28,18 @@ const removeTodo = () => {
   emit('remove-todo', props.todo.id)
 }
 
-const startEditing = () => {
-  isEditing.value = true
-  editText.value = props.todo.title
+const handleStartEditing = () => {
+  startEditing(props.todo.title)
 }
 
-const saveEdit = () => {
-  if (editText.value.trim()) {
-    emit('update-todo', props.todo.id, { title: editText.value.trim() })
-  }
-  isEditing.value = false
+const handleSaveEdit = () => {
+  saveEdit((newTitle) => {
+    emit('update-todo', props.todo.id, { title: newTitle })
+  })
 }
 
-const cancelEdit = () => {
-  isEditing.value = false
-  editText.value = props.todo.title
+const handleCancelEdit = () => {
+  cancelEdit(props.todo.title)
 }
 </script>
 
@@ -63,7 +60,7 @@ const cancelEdit = () => {
     <div v-if="!isEditing" class="flex-grow">
       <span
         :class="{ 'line-through text-gray-400': todo.completed }"
-        @dblclick="startEditing"
+        @dblclick="handleStartEditing"
         :data-testid="`todo-title-${todo.id}`"
       >
         {{ todo.title }}
@@ -71,13 +68,13 @@ const cancelEdit = () => {
     </div>
 
     <div v-else class="flex-grow">
-      <form @submit.prevent="saveEdit" class="flex">
+      <form @submit.prevent="handleSaveEdit" class="flex">
         <input
           v-model="editText"
           type="text"
           class="w-full p-1 border border-gray-300 rounded"
           :data-testid="`edit-input-${todo.id}`"
-          @keyup.esc="cancelEdit"
+          @keyup.esc="handleCancelEdit"
           ref="editInput"
           v-focus
         />
@@ -87,7 +84,7 @@ const cancelEdit = () => {
     <div class="flex items-center invisible group-hover:visible ml-2">
       <button
         v-if="!isEditing"
-        @click="startEditing"
+        @click="handleStartEditing"
         class="text-blue-500 hover:text-blue-700 mr-2"
         :data-testid="`edit-button-${todo.id}`"
       >
